@@ -203,18 +203,14 @@ export const translations: Record<string, Entry> = {
     en: "Briefly describe the cargo or route.",
   },
   "form.status.check": { uk: "Перевірте виділені поля.", en: "Please check the highlighted fields." },
-  "form.status.notconnected": {
-    uk: "Форма ще не підключена. Напишіть нам на office@logisto.in.ua — відповімо оперативно.",
-    en: "The form isn't connected yet. Email us at office@logisto.in.ua — we'll reply promptly.",
-  },
   "form.status.sending": { uk: "Надсилаємо…", en: "Sending…" },
   "form.status.ok": {
-    uk: "Дякуємо! Заявку надіслано — ми зв'яжемося найближчим часом.",
-    en: "Thank you! Your request has been sent — we'll be in touch shortly.",
+    uk: "Заявку надіслано, ми зв'яжемось найближчим часом.",
+    en: "Your request has been sent — we'll be in touch soon.",
   },
   "form.status.fail": {
-    uk: "Не вдалося надіслати. Спробуйте ще раз або напишіть на office@logisto.in.ua.",
-    en: "Couldn't send. Please try again or email office@logisto.in.ua.",
+    uk: "Щось пішло не так, спробуйте пізніше або напишіть на office@logisto.in.ua.",
+    en: "Something went wrong. Please try again later or email office@logisto.in.ua.",
   },
 
   // ---- footer ----

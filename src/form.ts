@@ -67,10 +67,6 @@ export function initForm(): void {
     status.textContent = "";
     status.className = "form__status";
 
-    // honeypot: якщо заповнено — це бот, тихо "успіх"
-    const honeypot = form.querySelector<HTMLInputElement>('input[name="botcheck"]');
-    if (honeypot?.checked) return;
-
     const allValid = fields.map((f) => validateField(f)).every(Boolean);
     if (!allValid) {
       status.textContent = t("form.status.check");
@@ -81,24 +77,24 @@ export function initForm(): void {
 
     const submitBtn = form.querySelector<HTMLButtonElement>(".form__submit");
     const btnText = form.querySelector<HTMLElement>(".form__submit-text");
-    const accessKey = (form.querySelector<HTMLInputElement>('input[name="access_key"]')?.value || "").trim();
-
-    // якщо ключ ще не підставлений — не робимо реальний запит
-    if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
-      status.textContent = t("form.status.notconnected");
-      status.classList.add("is-err");
-      return;
-    }
-
-    if (submitBtn) submitBtn.disabled = true;
     const originalText = btnText?.textContent ?? t("form.submit");
+
+    // стан «Надсилаємо…»
+    if (submitBtn) submitBtn.disabled = true;
     if (btnText) btnText.textContent = t("form.status.sending");
+
+    // JSON-тіло: access_key + усі поля форми (включно з honeypot botcheck,
+    // якщо його заповнив бот — Web3Forms відхилить заявку)
+    const payload = Object.fromEntries(new FormData(form).entries());
 
     try {
       const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(form),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
       });
       const data = (await res.json()) as { success: boolean; message?: string };
 

@@ -386,11 +386,13 @@
           </div>
 
           <form class="form" id="leadForm" data-reveal novalidate>
-            <!-- Web3Forms: замініть access_key своїм ключем (див. README) -->
-            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+            <!-- Web3Forms: публічний ключ подачі форми (розрахований на клієнтський
+                 виклик; ним не можна читати заявки — лише надсилати на пошту акаунта) -->
+            <input type="hidden" name="access_key" value="f1e82028-8dc1-42eb-b989-b78c67ef9a76" />
             <input type="hidden" name="subject" value="Нова заявка з сайту Логісто" />
             <input type="hidden" name="from_name" value="Сайт Логісто" />
-            <!-- Honeypot: приховане поле, яке заповнюють лише боти -->
+            <!-- Honeypot: приховане поле (CSS off-screen, НЕ display:none).
+                 Заповнюють лише боти — Web3Forms відхиляє такі заявки. -->
             <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
             <div class="form__row">
