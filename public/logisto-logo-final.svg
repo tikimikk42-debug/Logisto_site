@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" font-family="Arial, sans-serif">
+  <!-- transparent background -->
+  <rect width="900" height="220" fill="none"/>
+
+  <!-- racing chevron stripes -->
+  <polygon points="60,20 110,20 65,200 15,200" fill="#0fd8c0" opacity="0.95"/>
+  <polygon points="120,20 145,20 100,200 75,200" fill="#0fd8c0" opacity="0.55"/>
+
+  <text x="175" y="150" font-size="90" font-weight="900" font-style="italic" fill="#0a0a0a" letter-spacing="2">ЛОГ<tspan fill="#0fd8c0">І</tspan>СТО</text>
+  <text x="178" y="185" font-size="18" fill="#5a5a5a" letter-spacing="8">LOGISTICS &amp; FREIGHT</text>
+</svg>

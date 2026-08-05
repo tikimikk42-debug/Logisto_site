@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <!-- SEO -->
+    <title>Логісто — експедирування вантажів по Україні</title>
+    <meta
+      name="description"
+      content="Логісто — експедиторська компанія: підбір надійного перевізника, супровід вантажу на кожному етапі, оперативний зв'язок і прозорі умови. Працюємо по східній та центральній Україні."
+    />
+    <meta name="keywords" content="експедирування, вантажі, логістика, перевізник, Логісто, Україна, доставка вантажів, freight forwarding Ukraine" />
+    <link rel="canonical" href="https://logisto.in.ua/" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./logisto-favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./favicon-512.png" />
+    <link rel="apple-touch-icon" href="./favicon-512.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Логісто" />
+    <meta property="og:title" content="Логісто — експедирування вантажів по Україні" />
+    <meta
+      property="og:description"
+      content="Швидко, надійно, без зайвих запитань. Підбір перевізника, супровід рейсу та контроль кожного завантаження."
+    />
+    <meta property="og:url" content="https://logisto.in.ua/" />
+    <meta property="og:image" content="https://logisto.in.ua/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Логісто — експедирування вантажів по Україні" />
+    <meta name="twitter:description" content="Швидко, надійно, без зайвих запитань." />
+    <meta name="twitter:image" content="https://logisto.in.ua/og-image.png" />
+
+    <!-- Failsafe: якщо JS вимкнено — показуємо весь контент -->
+    <noscript>
+      <style>
+        [data-reveal] { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
+
+    <!-- Fonts: Oswald (заголовки — латиниця + кирилиця), Inter (текст) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Логісто",
+        "legalName": "ТОВ «Логісто»",
+        "description": "Експедиторська компанія: підбір перевізника та супровід вантажів по Україні.",
+        "email": "office@logisto.in.ua",
+        "url": "https://logisto.in.ua/",
+        "areaServed": "UA",
+        "foundingDate": "2026"
+      }
+    </script>
+  </head>
+  <body>
+    <!-- ============ HEADER ============ -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header__inner">
+        <a href="#hero" class="header__logo" aria-label="Логісто — на головну" data-i18n-aria="brand.home">
+          <img src="./logisto-logo-white.svg" alt="Логісто" width="180" height="44" data-i18n-alt="brand.name" />
+        </a>
+
+        <nav class="nav" id="primaryNav" aria-label="Головна навігація">
+          <a href="#about" class="nav__link" data-i18n="nav.about">Про нас</a>
+          <a href="#services" class="nav__link" data-i18n="nav.services">Послуги</a>
+          <a href="#advantages" class="nav__link" data-i18n="nav.advantages">Переваги</a>
+          <a href="#geo" class="nav__link" data-i18n="nav.regions">Регіони</a>
+          <a href="#contact" class="nav__link" data-i18n="nav.contacts">Контакти</a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language / Мова">
+          <button type="button" class="lang-switch__btn is-active" data-lang="uk" aria-pressed="true">UA</button>
+          <span class="lang-switch__sep" aria-hidden="true"></span>
+          <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="#contact" class="btn btn--accent header__cta" data-i18n="cta.request">Залишити заявку</a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Меню" data-i18n-aria="aria.menu" aria-expanded="false" aria-controls="primaryNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ HERO (scroll-expand відео) ============ -->
+      <section class="hero" id="hero">
+        <div class="hero__sticky">
+          <div
+            class="hero__bg"
+            aria-hidden="true"
+            style="background-image: url('./images/hero-bg.webp')"
+          ></div>
+          <div class="hero__stripes" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <h1 class="hero__a11y-title" data-i18n="meta.title">
+            Логісто — експедирування вантажів по Україні
+          </h1>
+          <div class="hero__stage">
+            <div class="hero__wordmark" aria-hidden="true">
+              <span class="hero__word hero__word--left" data-i18n="hero.wordLeft">ЛОГ</span><span class="hero__word hero__word--right" data-i18n-html="hero.wordRight"><span class="hero__accent">І</span>СТО</span>
+            </div>
+            <div class="hero__frame">
+              <video
+                class="hero__video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                poster="./video/hero-poster.jpg"
+              >
+                <source src="./video/hero-truck.mp4" type="video/mp4" />
+              </video>
+              <div class="hero__frame-tint" aria-hidden="true"></div>
+              <div class="hero__frame-shade" aria-hidden="true"></div>
+              <div class="hero__frame-content">
+                <p class="hero__eyebrow" data-i18n="hero.eyebrow">Експедирування вантажів · Україна</p>
+                <p class="hero__subtitle" data-i18n="hero.subtitle">
+                  Логісто — експедирування вантажів по Україні: швидко, надійно, без зайвих запитань.
+                </p>
+                <div class="hero__actions">
+                  <a href="#contact" class="btn btn--accent btn--lg" data-i18n="cta.request">Залишити заявку</a>
+                  <a href="#services" class="btn btn--ghost btn--lg" data-i18n="hero.cta2">Наші послуги</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="#about" class="hero__scroll" aria-label="Прокрутити нижче" data-i18n-aria="aria.scroll">
+            <span></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============ STATS BAND ============ -->
+      <section class="stats" aria-label="Ключові показники">
+        <div class="container stats__grid">
+          <div class="stat" data-reveal>
+            <span class="stat__num" data-count="9" data-suffix="">0</span>
+            <span class="stat__label" data-i18n="stats.regions">ключових областей</span>
+          </div>
+          <div class="stat" data-reveal>
+            <span class="stat__num" data-count="4" data-suffix="">0</span>
+            <span class="stat__label" data-i18n="stats.services">напрямки послуг</span>
+          </div>
+          <div class="stat" data-reveal>
+            <span class="stat__num" data-count="100" data-suffix="%">0</span>
+            <span class="stat__label" data-i18n="stats.control">контроль завантажень</span>
+          </div>
+          <div class="stat" data-reveal>
+            <span class="stat__num stat__num--text">24/7</span>
+            <span class="stat__label" data-i18n="stats.support">на зв'язку</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="section section--light about" id="about">
+        <div class="container about__grid">
+          <div class="about__head">
+            <p class="eyebrow" data-reveal data-i18n="about.eyebrow">Про Логісто</p>
+            <h2 class="section-title" data-reveal data-i18n-html="about.title">
+              Молода команда<br /><span class="accent-italic">з логістичним досвідом</span>
+            </h2>
+          </div>
+          <div class="about__body">
+            <p data-reveal data-i18n="about.p1">
+              Логісто — динамічна експедиторська компанія, що працює по східній та центральній
+              Україні. Ми не тримаємо власний автопарк — наша сила в іншому: у швидкому підборі
+              перевізника під конкретний вантаж і повному контролі рейсу від заявки до закриття
+              документів.
+            </p>
+            <p data-reveal data-i18n="about.p2">
+              За кожним рішенням — практичний досвід у логістиці. Ми орієнтовані на швидкість
+              прийняття рішень і персональний підхід до кожного клієнта: без шаблонів, без зайвої
+              бюрократії, без «зателефонуйте пізніше».
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SERVICES ============ -->
+      <section class="section services" id="services">
+        <div class="services__media" aria-hidden="true">
+          <div class="services__media-photo"></div>
+          <div class="services__media-duotone"></div>
+          <div class="services__media-shade"></div>
+        </div>
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow" data-reveal data-i18n="services.eyebrow">Що ми робимо</p>
+            <h2 class="section-title" data-reveal data-i18n="services.title">Послуги</h2>
+          </div>
+
+          <ol class="services__list">
+            <li class="service" data-reveal>
+              <span class="service__num">01</span>
+              <div class="service__text">
+                <h3 data-i18n="service1.title">Підбір і залучення перевізника</h3>
+                <p data-i18n="service1.desc">Знаходимо надійного перевізника саме під ваш вантаж — тип, маршрут, строки.</p>
+              </div>
+            </li>
+            <li class="service" data-reveal>
+              <span class="service__num">02</span>
+              <div class="service__text">
+                <h3 data-i18n="service2.title">Супровід вантажу на маршруті</h3>
+                <p data-i18n="service2.desc">Тримаємо вантаж під контролем на кожному етапі — від завантаження до вивантаження.</p>
+              </div>
+            </li>
+            <li class="service" data-reveal>
+              <span class="service__num">03</span>
+              <div class="service__text">
+                <h3 data-i18n="service3.title">Контроль рейсу та зв'язок</h3>
+                <p data-i18n="service3.desc">Оперативний статус рейсу і прямий зв'язок — ви завжди знаєте, де ваш вантаж.</p>
+              </div>
+            </li>
+            <li class="service" data-reveal>
+              <span class="service__num">04</span>
+              <div class="service__text">
+                <h3 data-i18n="service4.title">Оформлення документів</h3>
+                <p data-i18n="service4.desc">Беремо на себе супровідні документи, щоб рейс закривався без затримок.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ ADVANTAGES ============ -->
+      <section class="section section--light advantages" id="advantages">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow" data-reveal data-i18n="adv.eyebrow">Чому Логісто</p>
+            <h2 class="section-title" data-reveal data-i18n="adv.title">Переваги співпраці</h2>
+          </div>
+
+          <div class="advantages__grid">
+            <article class="adv-card" data-reveal>
+              <span class="adv-card__index">01</span>
+              <h3 data-i18n="adv1.title">Швидка оплата перевізникам</h3>
+              <p data-i18n="adv1.desc">Перевізники охоче беруть наші рейси — бо ми платимо швидко і без затягувань.</p>
+            </article>
+            <article class="adv-card" data-reveal>
+              <span class="adv-card__index">02</span>
+              <h3 data-i18n="adv2.title">Надійність і контроль</h3>
+              <p data-i18n="adv2.desc">Контролюємо кожне завантаження — від документів до фактичного виїзду машини.</p>
+            </article>
+            <article class="adv-card" data-reveal>
+              <span class="adv-card__index">03</span>
+              <h3 data-i18n="adv3.title">Персональний менеджер</h3>
+              <p data-i18n="adv3.desc">З вами працює конкретна людина на зв'язку, а не безликий колл-центр.</p>
+            </article>
+            <article class="adv-card" data-reveal>
+              <span class="adv-card__index">04</span>
+              <h3 data-i18n="adv4.title">Прозорі умови</h3>
+              <p data-i18n="adv4.desc">Домовленості зрозумілі з самого початку — без прихованих платежів і сюрпризів.</p>
+            </article>
+            <article class="adv-card" data-reveal>
+              <span class="adv-card__index">05</span>
+              <h3 data-i18n="adv5.title">Гнучкість під вантаж</h3>
+              <p data-i18n="adv5.desc">Підбираємо рішення навіть під нестандартний або складний вантаж.</p>
+            </article>
+            <article class="adv-card" data-reveal>
+              <span class="adv-card__index">06</span>
+              <h3 data-i18n="adv6.title">Оперативний старт</h3>
+              <p data-i18n="adv6.desc">Від заявки до підбору транспорту — без затримок, коли час вирішує все.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GEOGRAPHY ============ -->
+      <section class="section geo" id="geo">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow" data-reveal data-i18n="geo.eyebrow">Географія</p>
+            <h2 class="section-title" data-reveal data-i18n="geo.title">Де ми працюємо</h2>
+            <p class="geo__intro" data-reveal data-i18n="geo.intro">
+              Працюємо по всій Україні, зосереджені у ключових областях:
+            </p>
+          </div>
+
+          <div class="geo__layout">
+            <svg
+              class="geo__route"
+              viewBox="0 0 160 560"
+              fill="none"
+              preserveAspectRatio="xMidYMid meet"
+              aria-hidden="true"
+            >
+              <path
+                class="geo__route-path"
+                d="M80,24 C24,92 136,150 80,216 C24,282 136,342 80,408 C40,456 108,502 80,540"
+                stroke="#0fd8c0"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+
+            <ul class="geo__regions">
+              <li data-i18n="geo.r1">Харківська</li>
+              <li data-i18n="geo.r2">Сумська</li>
+              <li data-i18n="geo.r3">Полтавська</li>
+              <li data-i18n="geo.r4">Київська</li>
+              <li data-i18n="geo.r5">Чернігівська</li>
+              <li data-i18n="geo.r6">Дніпропетровська</li>
+              <li data-i18n="geo.r7">Черкаська</li>
+              <li data-i18n="geo.r8">Кіровоградська</li>
+              <li data-i18n="geo.r9">Запорізька</li>
+            </ul>
+          </div>
+          <p class="geo__note" data-reveal data-i18n="geo.note">
+            Плануємо розширення географії — слідкуйте за оновленнями.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ PROCESS ============ -->
+      <section class="section section--light process" id="process">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow" data-reveal data-i18n="process.eyebrow">Як ми працюємо</p>
+            <h2 class="section-title" data-reveal data-i18n="process.title">Чотири кроки</h2>
+          </div>
+
+          <div class="process__track">
+            <div class="process__line" aria-hidden="true"><span id="processProgress"></span></div>
+            <ol class="process__steps">
+              <li class="p-step" data-reveal>
+                <span class="p-step__num">01</span>
+                <h3 data-i18n="step1.title">Заявка</h3>
+                <p data-i18n="step1.desc">Ви залишаєте вантаж і маршрут — телефоном або через форму.</p>
+              </li>
+              <li class="p-step" data-reveal>
+                <span class="p-step__num">02</span>
+                <h3 data-i18n="step2.title">Підбір перевізника</h3>
+                <p data-i18n="step2.desc">Оперативно знаходимо перевірений транспорт під ваш рейс.</p>
+              </li>
+              <li class="p-step" data-reveal>
+                <span class="p-step__num">03</span>
+                <h3 data-i18n="step3.title">Супровід рейсу</h3>
+                <p data-i18n="step3.desc">Контролюємо завантаження, рух і вивантаження вантажу.</p>
+              </li>
+              <li class="p-step" data-reveal>
+                <span class="p-step__num">04</span>
+                <h3 data-i18n="step4.title">Звіт і документи</h3>
+                <p data-i18n="step4.desc">Закриваємо рейс і оформлюємо всі супровідні документи.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="section contact" id="contact">
+        <div class="container contact__grid">
+          <div class="contact__intro">
+            <p class="eyebrow" data-reveal data-i18n="contact.eyebrow">Контакти</p>
+            <h2 class="section-title" data-reveal data-i18n="contact.title">Залишити заявку</h2>
+            <p class="contact__lead" data-reveal data-i18n="contact.lead">
+              Опишіть вантаж і маршрут — ми оперативно підберемо транспорт і повернемось із рішенням.
+            </p>
+            <a href="mailto:office@logisto.in.ua" class="contact__mail" data-reveal>
+              office@logisto.in.ua
+            </a>
+          </div>
+
+          <form class="form" id="leadForm" data-reveal novalidate>
+            <!-- Web3Forms: замініть access_key своїм ключем (див. README) -->
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+            <input type="hidden" name="subject" value="Нова заявка з сайту Логісто" />
+            <input type="hidden" name="from_name" value="Сайт Логісто" />
+            <!-- Honeypot: приховане поле, яке заповнюють лише боти -->
+            <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="form__row">
+              <label class="field">
+                <span class="field__label"><span data-i18n="form.name">Ім'я</span> <em>*</em></span>
+                <input type="text" name="name" required minlength="2" autocomplete="name" data-i18n-ph="form.name.ph" placeholder="Як до вас звертатися" />
+                <span class="field__error" data-error></span>
+              </label>
+              <label class="field">
+                <span class="field__label"><span data-i18n="form.phone">Телефон</span> <em>*</em></span>
+                <input type="tel" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+380..." />
+                <span class="field__error" data-error></span>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field__label"><span data-i18n="form.email">Email</span> <span class="field__opt" data-i18n="form.optional">(опційно)</span></span>
+              <input type="email" name="email" autocomplete="email" placeholder="you@company.com" />
+              <span class="field__error" data-error></span>
+            </label>
+
+            <label class="field">
+              <span class="field__label"><span data-i18n="form.message">Опис вантажу / маршруту</span> <em>*</em></span>
+              <textarea name="message" required minlength="5" rows="4" data-i18n-ph="form.message.ph" placeholder="Що, звідки, куди та приблизні строки"></textarea>
+              <span class="field__error" data-error></span>
+            </label>
+
+            <button type="submit" class="btn btn--accent btn--lg form__submit">
+              <span class="form__submit-text" data-i18n="form.submit">Надіслати заявку</span>
+            </button>
+            <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <a href="#hero" class="footer__logo" aria-label="Логісто" data-i18n-aria="brand.name">
+          <img src="./logisto-logo-white.svg" alt="Логісто" width="160" height="39" data-i18n-alt="brand.name" />
+        </a>
+        <div class="footer__contacts">
+          <a href="mailto:office@logisto.in.ua">office@logisto.in.ua</a>
+          <!-- Місце під соцмережі / Telegram — додамо пізніше -->
+        </div>
+        <p class="footer__copy" data-i18n="footer.copy">© 2026 Логісто. Усі права захищено.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+# dependencies & build output (НЕ комітимо)
+node_modules
+dist
+.vite
+
+# службова папка Claude Code (не стосується сайту)
+.claude/
+
+# system / editor
+.DS_Store
+*.local
+
+# оригінал відео (255 МБ 4K) — у репозиторій не потрапляє;
+# використовується стиснена версія public/video/hero-truck.mp4
+12655559_3840_2160_30fps.mp4
+
+# УВАГА: public/ НЕ ігнорується — фото та відео мають потрапити в git

@@ -1,0 +1,21 @@
+{
+  "name": "logisto-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Односторінковий сайт-візитка експедиторської компанії «Логісто»",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "favicons": "node scripts/generate-favicons.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  },
+  "dependencies": {
+    "motion": "^12.43.0"
+  }
+}
