@@ -1149,13 +1149,37 @@ section[id] {
   height: 36px;
   width: auto;
 }
+.footer__contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
 .footer__contacts a {
   font-family: var(--font-head);
   font-weight: 500;
   color: var(--accent-p);
-  transition: opacity 0.2s;
+  transition: opacity 0.2s, color 0.2s;
 }
 .footer__contacts a:hover {
+  opacity: 0.75;
+}
+/* приглушене посилання на політику */
+.footer__link {
+  color: var(--text-dim) !important;
+  font-size: 0.9rem;
+}
+.footer__link:hover {
+  color: var(--accent-p) !important;
+  opacity: 1;
+}
+/* юридичні реквізити — дрібним приглушеним текстом */
+.footer__legal {
+  width: 100%;
+  font-style: normal;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  line-height: 1.7;
   opacity: 0.75;
 }
 .footer__copy {
@@ -1164,6 +1188,49 @@ section[id] {
   width: 100%;
   padding-top: 1.4rem;
   border-top: 1px solid var(--line-dark);
+}
+
+/* =========================================================
+   PRIVACY POLICY
+   ========================================================= */
+.section--compact {
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+}
+.privacy__body {
+  max-width: 760px;
+}
+.privacy__list {
+  display: grid;
+  gap: 1rem;
+}
+.privacy__list li {
+  position: relative;
+  color: var(--text-dim);
+  font-size: 1rem;
+  line-height: 1.6;
+  padding-left: 1.6rem;
+}
+.privacy__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 12px;
+  height: 3px;
+  background: var(--accent);
+  transform: skewX(-25deg);
+}
+.privacy__list strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.privacy__list a {
+  color: var(--accent-p);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.privacy__list a:hover {
+  border-bottom-color: var(--accent-p);
 }
 
 /* =========================================================

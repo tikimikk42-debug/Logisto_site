@@ -8,6 +8,17 @@
     <!-- Google Search Console -->
     <meta name="google-site-verification" content="PXBT0WMKVVYGezphng9NbiI3aSXHDVrHPyMH7byPYyM" />
 
+    <!-- Google Analytics 4 (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VDK1GVD7Q0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-VDK1GVD7Q0");
+    </script>
+
     <!-- SEO -->
     <title>Логісто — експедирування вантажів по Україні</title>
     <meta
@@ -430,6 +441,25 @@
           </form>
         </div>
       </section>
+
+      <!-- ============ PRIVACY POLICY ============ -->
+      <section class="section section--compact privacy" id="privacy">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow" data-reveal data-i18n="privacy.eyebrow">Конфіденційність</p>
+            <h2 class="section-title" data-reveal data-i18n="privacy.title">Політика конфіденційності</h2>
+          </div>
+          <div class="privacy__body" data-reveal data-i18n-html="privacy.body">
+            <ul class="privacy__list">
+              <li><strong>Які дані ми збираємо.</strong> Форма заявки збирає ваше ім'я, телефон, email (за бажанням) та опис вантажу/маршруту.</li>
+              <li><strong>Навіщо.</strong> Щоб зв'язатися з вами й підібрати рішення під ваш запит.</li>
+              <li><strong>Передача даних.</strong> Ми не передаємо ваші дані третім особам, окрім сервісу відправки форми (Web3Forms) та перевізника, якого підбираємо в межах виконання вашої заявки.</li>
+              <li><strong>Аналітика.</strong> Сайт використовує Google Analytics для аналізу відвідуваності (анонімізовані дані та файли cookie).</li>
+              <li><strong>Контакт.</strong> Питання щодо ваших даних — <a href="mailto:office@logisto.in.ua">office@logisto.in.ua</a>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- ============ FOOTER ============ -->
@@ -440,8 +470,12 @@
         </a>
         <div class="footer__contacts">
           <a href="mailto:office@logisto.in.ua">office@logisto.in.ua</a>
+          <a href="#privacy" class="footer__link" data-i18n="privacy.title">Політика конфіденційності</a>
           <!-- Місце під соцмережі / Telegram — додамо пізніше -->
         </div>
+        <address class="footer__legal" data-i18n-html="footer.legal">
+          ТОВ «ЛОГІСТО»<br />Код ЄДРПОУ: 46294774<br />Україна, 36000, Полтавська обл., м. Полтава, вул. Котляревського, буд. 3
+        </address>
         <p class="footer__copy" data-i18n="footer.copy">© 2026 Логісто. Усі права захищено.</p>
       </div>
     </footer>

@@ -218,6 +218,32 @@ export const translations: Record<string, Entry> = {
     uk: "© 2026 Логісто. Усі права захищено.",
     en: "© 2026 Logisto. All rights reserved.",
   },
+  "footer.legal": {
+    uk: "ТОВ «ЛОГІСТО»<br />Код ЄДРПОУ: 46294774<br />Україна, 36000, Полтавська обл., м. Полтава, вул. Котляревського, буд. 3",
+    en: 'LLC "LOGISTO"<br />EDRPOU code: 46294774<br />Ukraine, 36000, Poltava region, Poltava, Kotliarevskoho St, 3',
+  },
+
+  // ---- privacy policy ----
+  "privacy.eyebrow": { uk: "Конфіденційність", en: "Privacy" },
+  "privacy.title": { uk: "Політика конфіденційності", en: "Privacy Policy" },
+  "privacy.body": {
+    uk:
+      '<ul class="privacy__list">' +
+      "<li><strong>Які дані ми збираємо.</strong> Форма заявки збирає ваше ім'я, телефон, email (за бажанням) та опис вантажу/маршруту.</li>" +
+      "<li><strong>Навіщо.</strong> Щоб зв'язатися з вами й підібрати рішення під ваш запит.</li>" +
+      "<li><strong>Передача даних.</strong> Ми не передаємо ваші дані третім особам, окрім сервісу відправки форми (Web3Forms) та перевізника, якого підбираємо в межах виконання вашої заявки.</li>" +
+      "<li><strong>Аналітика.</strong> Сайт використовує Google Analytics для аналізу відвідуваності (анонімізовані дані та файли cookie).</li>" +
+      '<li><strong>Контакт.</strong> Питання щодо ваших даних — <a href="mailto:office@logisto.in.ua">office@logisto.in.ua</a>.</li>' +
+      "</ul>",
+    en:
+      '<ul class="privacy__list">' +
+      "<li><strong>What we collect.</strong> The request form collects your name, phone, email (optional) and cargo/route description.</li>" +
+      "<li><strong>Why.</strong> To contact you and find a solution for your request.</li>" +
+      "<li><strong>Data sharing.</strong> We don't share your data with third parties, except the form delivery service (Web3Forms) and the carrier we select to fulfil your request.</li>" +
+      "<li><strong>Analytics.</strong> The site uses Google Analytics to analyse traffic (anonymised data and cookies).</li>" +
+      '<li><strong>Contact.</strong> Questions about your data — <a href="mailto:office@logisto.in.ua">office@logisto.in.ua</a>.</li>' +
+      "</ul>",
+  },
 };
 
 let lang: Lang = detectInitialLang();
