@@ -1,131 +1,49 @@
-# Логісто — сайт-візитка
+# Logisto — business card website
 
-Односторінковий сайт експедиторської компанії **Логісто** (експедирування вантажів по Україні).
+Single-page static website. Builds to static files served via GitHub Pages.
 
-Дизайн натхнений кольористикою Mercedes F1: чорний `#0a0a0a` + бірюзовий `#0fd8c0`, гострі
-діагональні шеврони з логотипа, відчуття швидкості й руху. Сайт **повністю темний**
-(без перемикача теми).
+## Tech stack
 
-## Стек
+- **Vite 5** — build tool / dev server
+- **TypeScript** — app code (type-checked with `tsc --noEmit`, no framework)
+- **motion** ([motion.dev](https://motion.dev)) — animations (scroll reveal, stagger, scroll-linked effects)
+- **sharp** — dev-only script that generates PNG favicons and the OG image
+- Plain HTML + CSS (CSS custom properties), form submission via Web3Forms (no backend)
 
-- **Vite 5** + **vanilla TypeScript** — без важких фреймворків, чиста статика.
-- **motion** ([motion.dev](https://motion.dev), vanilla) — уся анімаційна логіка в одному
-  файлі `src/animations.ts` через `inView()` / `animate()` / `stagger()`:
-  scroll-reveal секцій (одноразовий), каскадна (stagger) поява карток у «Послугах» і
-  «Перевагах», вхідна анімація hero, лічильники, «малювання» маршруту, поява областей,
-  прогрес-лінія кроків, автоприховувана шапка (ховається при скролі вниз, з'являється вгору).
-  Рухомі бірюзові смуги в hero — на чистому CSS.
-- **Hero (scroll-expand відео)**, шари по z-index: затемнене фото фури на весь екран
-  (`public/images/hero-bg.webp`, оверлей ≥70%) → анімовані бірюзові діагональні смуги (CSS) →
-  відео по центру → заголовок «ЛОГ**І**СТО» над відео (бірюзова «І»; ~60-80px під хедером).
-  При скролі відео розростається на весь екран (scrub через `motion.scroll()`), половинки
-  заголовка роз'їжджаються й зникають, потім проявляється підзаголовок + CTA. Мобільна версія
-  спрощена (fade-in). Постер-кадр для повільного інтернету.
-- **Фото фури** (секція «Послуги») з Unsplash: траса + фура, темний оверлей + бірюзовий duotone.
-  `src/assets/services-truck.webp` (обробляється Vite). Ліцензія Unsplash — вільне використання.
-- **Двомовність UA / EN** — клієнтський перемикач у шапці, миттєвий (без перезавантаження):
-  усі секції, кнопки, форма, meta/OG-теги, alt/aria. Назва компанії англійською — **Logisto**.
-  За замовчуванням українська; вибір зберігається в `localStorage` (`src/i18n.ts`).
-- **Єдина темна стилістика**: всі секції темні; «альтернативні» (про нас, переваги, кроки) —
-  трохи інший відтінок (`#0d1211`), картки `#141414` з бірюзовим акцентом. Нумерація (01, 02…)
-  уніфікована — великі контурні бірюзові цифри в усіх секціях.
-- **Продуктивність/доступність**: фонові зображення в WebP; touch-зони ≥44px на мобільних;
-  `prefers-reduced-motion` вимикає декоративні анімації (смуги, лічильники, скрол-експанд).
-- Ручний CSS із CSS-змінними бренду (`src/style.css`).
-- **sharp** — генерація PNG-фолбеків фавікона та OG-зображення зі SVG.
-- Форма заявки через **Web3Forms** (без власного бекенду) + honeypot і клієнтська валідація.
-
-## Локальний запуск
+## Local development
 
 ```bash
-npm install      # встановити залежності
-npm run dev      # dev-сервер (http://localhost:5173)
-npm run build    # production-збірка у dist/ (tsc --noEmit + vite build)
-npm run preview  # локальний перегляд зібраного dist/
+npm install      # install dependencies
+npm run dev      # start dev server (http://localhost:5173)
+npm run build    # production build to dist/ (tsc --noEmit + vite build)
+npm run preview  # serve the built dist/ locally
 ```
 
-Одноразова генерація зображень (уже згенеровані й лежать у `public/`):
-
-```bash
-npm run favicons  # favicon-192.png, favicon-512.png, og-image.png
-```
-
-## Структура
+## Project structure
 
 ```
-public/
-  logisto-favicon.svg           # фавікон (SVG, основний)
-  logisto-logo-white.svg        # лого, білий текст на прозорому (шапка/футер)
-  logisto-logo-final.svg        # лого, світла версія (темний текст, для світлого фону)
-  logisto-logo-final-dark.svg   # лого, білий текст на чорному тлі
-  favicon-192.png / 512.png     # PNG-фолбеки фавікона
-  og-image.png                  # 1200×630 для соцмереж
-  robots.txt / sitemap.xml      # SEO
-public/
-  video/      # hero-truck.mp4 (стиснене 1080p, 2.9 МБ) + hero-poster.jpg
-  images/     # hero-bg.webp (фонове фото hero)
+index.html            # markup + <head> (SEO/meta)
 src/
-  assets/     # services-truck.webp (Unsplash)
-  main.ts     # точка входу: i18n, форма, мобільне меню, запуск анімацій
-  animations.ts # УСЯ логіка анімацій (motion): reveal, stagger, шапка, лічильники, маршрут
-  i18n.ts     # словник UA/EN + логіка перемикача мов
-  form.ts     # валідація + відправка форми (Web3Forms)
-  style.css   # уся стилізація бренду (єдина темна тема)
-index.html    # розмітка + SEO/OG/JSON-LD
+  main.ts             # entry point (init i18n, form, mobile nav, animations)
+  animations.ts       # all animation logic (motion)
+  i18n.ts             # UA/EN translations + language switch
+  form.ts             # form validation + Web3Forms submission
+  style.css           # all styles (CSS variables)
+  assets/             # images processed by Vite (imported in CSS)
+public/               # static assets copied as-is (logos, favicons, video/, images/)
+scripts/              # generate-favicons.mjs (one-off, via `npm run favicons`)
+.github/workflows/    # deploy.yml — CI build & deploy to GitHub Pages
+vite.config.ts        # base: "./" (works on a project-page subpath)
+tsconfig.json
 ```
 
-## Форма заявки (важливо перед запуском у продакшн)
+## Deploy
 
-Сайт статичний, тому форма надсилає POST на сторонній сервіс, а лист приходить на
-**office@logisto.in.ua**. Email ніде не «світиться» у відкритому HTML.
-
-1. Зареєструйтесь на [web3forms.com](https://web3forms.com) (безкоштовно), вкажіть пошту
-   `office@logisto.in.ua`, отримайте **Access Key**.
-2. У `index.html` знайдіть поле та замініть значення:
-   ```html
-   <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
-   ```
-3. Пересоберіть (`npm run build`).
-
-Доки ключ не підставлено, форма не робить реальний запит, а показує підказку написати на
-пошту напряму. Захист від спаму: приховане honeypot-поле `botcheck` + валідація полів.
-
-> Альтернатива — [Formspree](https://formspree.io): змініть `action`/endpoint у `src/form.ts`.
-
-## Hero-відео
-
-`public/video/hero-truck.mp4` — це стиснена до 1080p версія (2.9 МБ) з оригінального 4K-файлу
-(255 МБ, він у `.gitignore` і в репозиторій не потрапляє). Якщо заміните відео — стисніть його
-для веба (потрібен `ffmpeg`):
+Push to `main` — GitHub Actions (`.github/workflows/deploy.yml`) automatically runs
+`npm ci` + `npm run build` and publishes `dist/` to GitHub Pages.
 
 ```bash
-ffmpeg -i джерело.mp4 -vf scale=1920:1080 -c:v libx264 -pix_fmt yuv420p -crf 30 -preset faster -an -movflags +faststart public/video/hero-truck.mp4
-ffmpeg -i public/video/hero-truck.mp4 -frames:v 1 -q:v 4 public/video/hero-poster.jpg
+git push origin main
 ```
 
-Відео беззвучне (`-an`), тому autoplay спрацьовує в усіх браузерах; `playsinline` — щоб на iOS
-не відкривалось на весь екран.
-
-## Деплой на GitHub Pages
-
-У репозиторії налаштований workflow `.github/workflows/deploy.yml` (той самий підхід, що й для
-попереднього сайту): будь-який `push` у гілку `main` збирає проєкт і публікує `dist/`.
-
-1. Створіть репозиторій на GitHub і запуште код у гілку `main`.
-2. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Готово — сайт автоматично публікується при кожному пуші.
-
-`base: "./"` у `vite.config.ts` робить збірку сумісною і з project-page
-(`username.github.io/logisto/`), і з кастомним доменом.
-
-### Кастомний домен `logisto.in.ua`
-
-- Додайте домен у **Settings → Pages → Custom domain**.
-- Створіть файл `public/CNAME` з єдиним рядком `logisto.in.ua` (щоб домен не злітав при деплої).
-- HTTPS вмикається автоматично (Enforce HTTPS).
-
-## Що додати пізніше
-
-- Соцмережі / Telegram у футері (місце вже підготовлено в розмітці).
-- Реальний Web3Forms Access Key.
-- За потреби — розширення списку областей у секції «Географія».
+One-time repo setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
