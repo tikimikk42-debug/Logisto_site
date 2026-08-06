@@ -442,24 +442,6 @@
         </div>
       </section>
 
-      <!-- ============ PRIVACY POLICY ============ -->
-      <section class="section section--compact privacy" id="privacy">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow" data-reveal data-i18n="privacy.eyebrow">Конфіденційність</p>
-            <h2 class="section-title" data-reveal data-i18n="privacy.title">Політика конфіденційності</h2>
-          </div>
-          <div class="privacy__body" data-reveal data-i18n-html="privacy.body">
-            <ul class="privacy__list">
-              <li><strong>Які дані ми збираємо.</strong> Форма заявки збирає ваше ім'я, телефон, email (за бажанням) та опис вантажу/маршруту.</li>
-              <li><strong>Навіщо.</strong> Щоб зв'язатися з вами й підібрати рішення під ваш запит.</li>
-              <li><strong>Передача даних.</strong> Ми не передаємо ваші дані третім особам, окрім сервісу відправки форми (Web3Forms) та перевізника, якого підбираємо в межах виконання вашої заявки.</li>
-              <li><strong>Аналітика.</strong> Сайт використовує Google Analytics для аналізу відвідуваності (анонімізовані дані та файли cookie).</li>
-              <li><strong>Контакт.</strong> Питання щодо ваших даних — <a href="mailto:office@logisto.in.ua">office@logisto.in.ua</a>.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
     </main>
 
     <!-- ============ FOOTER ============ -->
@@ -479,6 +461,34 @@
         <p class="footer__copy" data-i18n="footer.copy">© 2026 Логісто. Усі права захищено.</p>
       </div>
     </footer>
+
+    <!-- ============ PRIVACY POLICY (modal) ============ -->
+    <dialog class="privacy" id="privacy" aria-labelledby="privacyTitle">
+      <div class="privacy__inner">
+        <button
+          type="button"
+          class="privacy__close"
+          id="privacyClose"
+          aria-label="Закрити"
+          data-i18n-aria="aria.close"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <p class="eyebrow" data-i18n="privacy.eyebrow">Конфіденційність</p>
+        <h2 class="section-title" id="privacyTitle" data-i18n="privacy.title">Політика конфіденційності</h2>
+        <div class="privacy__body" data-i18n-html="privacy.body">
+          <ul class="privacy__list">
+            <li><strong>Які дані ми збираємо.</strong> Форма заявки збирає ваше ім'я, телефон, email (за бажанням) та опис вантажу/маршруту.</li>
+            <li><strong>Навіщо.</strong> Щоб зв'язатися з вами й підібрати рішення під ваш запит.</li>
+            <li><strong>Передача даних.</strong> Ми не передаємо ваші дані третім особам, окрім сервісу відправки форми (Web3Forms) та перевізника, якого підбираємо в межах виконання вашої заявки.</li>
+            <li><strong>Аналітика.</strong> Сайт використовує Google Analytics для аналізу відвідуваності (анонімізовані дані та файли cookie).</li>
+            <li><strong>Контакт.</strong> Питання щодо ваших даних — <a href="mailto:office@logisto.in.ua">office@logisto.in.ua</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </dialog>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

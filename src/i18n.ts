@@ -26,6 +26,7 @@ export const translations: Record<string, Entry> = {
   "brand.home": { uk: "Логісто — на головну", en: "Logisto — home" },
   "aria.menu": { uk: "Меню", en: "Menu" },
   "aria.scroll": { uk: "Прокрутити нижче", en: "Scroll down" },
+  "aria.close": { uk: "Закрити", en: "Close" },
 
   // ---- nav / header ----
   "nav.about": { uk: "Про нас", en: "About" },
