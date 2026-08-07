@@ -1,6 +1,6 @@
 /* =========================================================
-   Генерує PNG-фолбеки фавікона (192, 512) з SVG
-   та OG-зображення (1200x630) для соцмереж.
+   Генерує PNG-фавікони різних розмірів із SVG,
+   apple-touch-icon (180x180) та OG-зображення (1200x630).
    Запуск:  npm run favicons
    ========================================================= */
 import sharp from "sharp";
@@ -13,13 +13,27 @@ const publicDir = join(__dirname, "..", "public");
 
 const faviconSvg = readFileSync(join(publicDir, "logisto-favicon.svg"));
 
+// Google рекомендує розмір, кратний 48 (48, 96, 192...), плюс дрібні для вкладок.
+const SIZES = [32, 48, 96, 192, 512];
+
 async function makeFavicon(size) {
-  const out = join(publicDir, `favicon-${size}.png`);
-  await sharp(faviconSvg, { density: 384 })
+  const out = join(publicDir, `favicon-${size}x${size}.png`);
+  await sharp(faviconSvg, { density: 512 })
     .resize(size, size)
     .png()
     .toFile(out);
-  console.log(`✓ favicon-${size}.png`);
+  console.log(`✓ favicon-${size}x${size}.png`);
+}
+
+/** apple-touch-icon: без прозорості (iOS сам застосовує маску кутів). */
+async function makeAppleTouchIcon() {
+  const out = join(publicDir, "apple-touch-icon.png");
+  await sharp(faviconSvg, { density: 512 })
+    .resize(180, 180)
+    .flatten({ background: "#0a0a0a" })
+    .png()
+    .toFile(out);
+  console.log("✓ apple-touch-icon.png (180x180)");
 }
 
 const ogSvg = `
@@ -48,5 +62,9 @@ async function makeOg() {
   console.log("✓ og-image.png");
 }
 
-await Promise.all([makeFavicon(192), makeFavicon(512), makeOg()]);
+await Promise.all([
+  ...SIZES.map(makeFavicon),
+  makeAppleTouchIcon(),
+  makeOg(),
+]);
 console.log("Готово.");
