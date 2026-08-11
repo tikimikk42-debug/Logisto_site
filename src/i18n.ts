@@ -203,7 +203,16 @@ export const translations: Record<string, Entry> = {
     uk: "Коротко опишіть вантаж або маршрут.",
     en: "Briefly describe the cargo or route.",
   },
+  "form.err.toolong": {
+    uk: "Занадто довго — максимум {n} символів.",
+    en: "Too long — maximum {n} characters.",
+  },
   "form.status.check": { uk: "Перевірте виділені поля.", en: "Please check the highlighted fields." },
+  "form.status.cooldown": {
+    uk: "Зачекайте {s} с перед наступною заявкою.",
+    en: "Please wait {s}s before sending another request.",
+  },
+  "form.submit.wait": { uk: "Зачекайте {s} с", en: "Wait {s}s" },
   "form.status.sending": { uk: "Надсилаємо…", en: "Sending…" },
   "form.status.ok": {
     uk: "Заявку надіслано, ми зв'яжемось найближчим часом.",

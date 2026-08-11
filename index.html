@@ -3,6 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Content Security Policy: дозволяємо лише потрібні джерела.
+         (GitHub Pages не дає задавати HTTP-заголовки, тому через <meta>.)
+         Має стояти якнайраніше — до підключення будь-яких ресурсів. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               script-src 'self' 'unsafe-inline' https://www.googletagmanager.com;
+               style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+               font-src 'self' https://fonts.gstatic.com;
+               img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com;
+               media-src 'self';
+               connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;
+               form-action 'self' https://api.web3forms.com;
+               base-uri 'self';
+               object-src 'none';
+               upgrade-insecure-requests"
+    />
+
     <meta name="theme-color" content="#0a0a0a" />
 
     <!-- Google Search Console -->
@@ -416,25 +435,25 @@
             <div class="form__row">
               <label class="field">
                 <span class="field__label"><span data-i18n="form.name">Ім'я</span> <em>*</em></span>
-                <input type="text" name="name" required minlength="2" autocomplete="name" data-i18n-ph="form.name.ph" placeholder="Як до вас звертатися" />
+                <input type="text" name="name" required minlength="2" maxlength="80" autocomplete="name" data-i18n-ph="form.name.ph" placeholder="Як до вас звертатися" />
                 <span class="field__error" data-error></span>
               </label>
               <label class="field">
                 <span class="field__label"><span data-i18n="form.phone">Телефон</span> <em>*</em></span>
-                <input type="tel" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+380..." />
+                <input type="tel" name="phone" required maxlength="25" inputmode="tel" autocomplete="tel" placeholder="+380..." />
                 <span class="field__error" data-error></span>
               </label>
             </div>
 
             <label class="field">
               <span class="field__label"><span data-i18n="form.email">Email</span> <span class="field__opt" data-i18n="form.optional">(опційно)</span></span>
-              <input type="email" name="email" autocomplete="email" placeholder="you@company.com" />
+              <input type="email" name="email" maxlength="120" autocomplete="email" placeholder="you@company.com" />
               <span class="field__error" data-error></span>
             </label>
 
             <label class="field">
               <span class="field__label"><span data-i18n="form.message">Опис вантажу / маршруту</span> <em>*</em></span>
-              <textarea name="message" required minlength="5" rows="4" data-i18n-ph="form.message.ph" placeholder="Що, звідки, куди та приблизні строки"></textarea>
+              <textarea name="message" required minlength="5" maxlength="2000" rows="4" data-i18n-ph="form.message.ph" placeholder="Що, звідки, куди та приблизні строки"></textarea>
               <span class="field__error" data-error></span>
             </label>
 
