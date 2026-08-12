@@ -24,6 +24,11 @@ export const translations: Record<string, Entry> = {
   // ---- brand / aria (alt-тексти, aria-мітки) ----
   "brand.name": { uk: "Логісто", en: "Logisto" },
   "brand.home": { uk: "Логісто — на головну", en: "Logisto — home" },
+  // логотип із підписом відповідною мовою
+  "brand.logoSrc": {
+    uk: "./logisto-logo-white-uk.svg",
+    en: "./logisto-logo-white.svg",
+  },
   "aria.menu": { uk: "Меню", en: "Menu" },
   "aria.scroll": { uk: "Прокрутити нижче", en: "Scroll down" },
   "aria.close": { uk: "Закрити", en: "Close" },
@@ -301,6 +306,11 @@ function applyTranslations(): void {
   document.querySelectorAll<HTMLElement>("[data-i18n-aria]").forEach((el) => {
     const key = el.dataset.i18nAria!;
     if (translations[key]) el.setAttribute("aria-label", translations[key][lang]);
+  });
+  // src (логотип із підписом потрібною мовою)
+  document.querySelectorAll<HTMLImageElement>("[data-i18n-src]").forEach((el) => {
+    const key = el.dataset.i18nSrc!;
+    if (translations[key]) el.setAttribute("src", translations[key][lang]);
   });
 
   // <head>: title, description, Open Graph / Twitter, локаль

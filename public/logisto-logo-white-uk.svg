@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" font-family="Arial, sans-serif">
+  <!-- прозорий фон: білий текст для темної шапки/футера (UA-підпис) -->
+  <polygon points="60,20 110,20 65,200 15,200" fill="#0fd8c0" opacity="0.95"/>
+  <polygon points="120,20 145,20 100,200 75,200" fill="#0fd8c0" opacity="0.55"/>
+
+  <text x="175" y="150" font-size="90" font-weight="900" font-style="italic" fill="#ffffff" letter-spacing="2">ЛОГ<tspan fill="#0fd8c0">І</tspan>СТО</text>
+  <!-- довший український підпис: менший кегль і трекінг, щоб вписатись у ту саму ширину -->
+  <text x="178" y="185" font-size="15" fill="#8a8a8a" letter-spacing="6.4">ЕКСПЕДИРУВАННЯ ВАНТАЖІВ</text>
+</svg>

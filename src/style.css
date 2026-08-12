@@ -433,9 +433,12 @@ ol {
   display: flex;
   white-space: nowrap;
 }
+/* Exo 2 має справжнє курсивне накреслення (Oswald — ні, там був би
+   синтетичний нахил). Усі літери — одним накресленням. */
 .hero__word {
-  font-family: var(--font-head);
+  font-family: "Exo 2", var(--font-head);
   font-weight: 700;
+  font-style: italic;
   text-transform: uppercase;
   font-size: clamp(2.2rem, 7vw, 6.5rem);
   line-height: 0.9;
@@ -443,9 +446,21 @@ ol {
   color: var(--media-fg);
   will-change: transform, opacity;
 }
-/* бірюзова «І» як у логотипі */
+/* бірюзова «І» як у логотипі (накреслення успадковується — не змінюємо) */
 .hero__accent {
   color: var(--accent);
+}
+/* тонка бірюзова лінія під усім словом; ширина анімується 0 → 100% */
+.hero__underline {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  width: 0;
+  height: clamp(2px, 0.35vw, 4px);
+  background: var(--accent);
+  border-radius: 2px;
+  box-shadow: 0 0 12px var(--accent-glow);
+  will-change: width, opacity;
 }
 
 /* центральний прямокутник з відео (росте при скролі) */
@@ -584,7 +599,7 @@ ol {
     padding-inline: var(--pad-x);
   }
   .hero__wordmark {
-    position: static;
+    position: relative; /* якір для .hero__underline */
     transform: none;
     left: auto;
     top: auto;
@@ -1431,6 +1446,10 @@ section[id] {
   }
   .hero__frame-content {
     opacity: 1 !important;
+  }
+  /* підкреслення показуємо одразу, без анімації заповнення */
+  .hero__underline {
+    width: 100% !important;
   }
   *,
   *::before,

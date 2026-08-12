@@ -94,9 +94,11 @@ function initHeroVideo(): void {
   const rightWord = document.querySelector<HTMLElement>(".hero__word--right");
   const content = document.querySelector<HTMLElement>(".hero__frame-content");
   const video = document.querySelector<HTMLVideoElement>(".hero__video");
+  const underline = document.querySelector<HTMLElement>(".hero__underline");
   if (!hero || !frame) return;
 
-  // reduced-motion: не програємо відео (показуємо постер-кадр)
+  // reduced-motion: не програємо відео (показуємо постер-кадр),
+  // підкреслення лишається на всю ширину через CSS
   if (prefersReduced) {
     video?.pause?.();
     return;
@@ -104,6 +106,15 @@ function initHeroVideo(): void {
 
   // деякі мобільні браузери потребують явного play()
   video?.play?.().catch(() => {});
+
+  // лінія-підкреслення «заповнюється» зліва направо
+  if (underline) {
+    animate(
+      underline,
+      { width: ["0%", "100%"] },
+      { duration: 0.7, ease: "easeOut", delay: 0.25 }
+    );
+  }
 
   // Мобільна версія — без скрол-експанду, просто fade-in
   if (isMobile) {
@@ -142,6 +153,8 @@ function initHeroVideo(): void {
       rightWord.style.opacity = String(wordFade);
       rightWord.style.transform = `translateX(${split}px)`;
     }
+    // підкреслення згасає разом зі словом
+    if (underline) underline.style.opacity = String(wordFade);
     // текст+CTA проявляється в кінці, коли відео майже на весь екран
     if (content) content.style.opacity = String(clamp((e - 0.72) / 0.28));
   };
